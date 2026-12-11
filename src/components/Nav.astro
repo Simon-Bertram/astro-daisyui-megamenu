@@ -149,31 +149,172 @@ const megamenuId = 'tehs-megamenu';
 		>
 			<span class="megamenu-active"></span>
 
-			{sections.map((section) => (
-				<>
-					<button popovertarget={section.id}>{section.label}</button>
-					<div id={section.id} popover>
-						<div class="flex max-sm:flex-col items-start">
-							<ul class="menu w-full md:menu-horizontal">
-								{section.items.map((item) => (
-									<li>
-										<a href={item.href}>{item.label}</a>
-										{item.children && (
-											<ul>
-												{item.children.map((child) => (
-													<li>
-														<a href={child.href}>{child.label}</a>
-													</li>
-												))}
-											</ul>
-										)}
-									</li>
-								))}
+			<button popovertarget="nav-news-events">News & Events</button>
+			<div id="nav-news-events" popover>
+				<div class="flex max-sm:flex-col items-start">
+					<ul class="menu w-full md:menu-horizontal">
+						<li>
+							<a href="/news-events/">Overview</a>
+						</li>
+						<li>
+							<a href="/news-events/news/">News</a>
+						</li>
+						<li>
+							<a href="/news-events/meetings/">Meetings</a>
+						</li>
+						<li>
+							<a href="/news-events/walking-tours/">Walking Tours</a>
+						</li>
+						<li>
+							<a href="/news-events/special-events/">Special Events</a>
+						</li>
+						<li>
+							<a href="/news-events/exhibits-resources/">Exhibits/Resources</a>
+						</li>
+						<li>
+							<a href="/news-events/awards/">Awards</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<button popovertarget="nav-explore">Explore</button>
+			<div id="nav-explore" popover>
+				<div class="flex max-sm:flex-col items-start">
+					<ul class="menu w-full md:menu-horizontal">
+						<li>
+							<a href="/explore/">Overview</a>
+						</li>
+						<li>
+							<a href="/explore/image-collections/">Image Collections</a>
+							<ul>
+								<li>
+									<a href="/explore/image-collections/image-database/">Image database</a>
+								</li>
+								<li>
+									<a href="/explore/image-collections/aerial-photos/">Aerial photos</a>
+								</li>
 							</ul>
-						</div>
-					</div>
-				</>
-			))}
+						</li>
+						<li>
+							<a href="/explore/video-presentations/">Video Presentations</a>
+						</li>
+						<li>
+							<a href="/explore/then-and-now/">Then & Now</a>
+						</li>
+						<li>
+							<a href="/explore/local-history-collections/">Local History Collections</a>
+							<ul>
+								<li>
+									<a href="/explore/local-history-collections/tredyffrin-history-digital-archives/">
+										Tredyffrin History Digital Archives
+									</a>
+								</li>
+								<li>
+									<a href="/explore/local-history-collections/charlestown-history-digital-archives/">
+										Charlestown History Digital Archives
+									</a>
+								</li>
+								<li>
+									<a href="/explore/local-history-collections/easttown-deed-history/">
+										Easttown Deed History
+									</a>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<a href="/explore/people-families/">People/Families</a>
+						</li>
+						<li>
+							<a href="/explore/organizations-businesses/">Organizations/Businesses</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<button popovertarget="nav-research-archives">Research Archives</button>
+			<div id="nav-research-archives" popover>
+				<div class="flex max-sm:flex-col items-start">
+					<ul class="menu w-full md:menu-horizontal">
+						<li>
+							<a href="/research-archives/">Overview</a>
+						</li>
+						<li>
+							<a href="/research-archives/archive-search-hub/">Archive Search Hub</a>
+						</li>
+						<li>
+							<a href="/research-archives/quarterly-digital-archive/">
+								Quarterly digital archive
+							</a>
+						</li>
+						<li>
+							<a href="/research-archives/newspaper-articles/">Newspaper articles</a>
+						</li>
+						<li>
+							<a href="/research-archives/lincoln-institution/">The Lincoln Institution</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<button popovertarget="nav-get-involved">Get Involved</button>
+			<div id="nav-get-involved" popover>
+				<div class="flex max-sm:flex-col items-start">
+					<ul class="menu w-full md:menu-horizontal">
+						<li>
+							<a href="/get-involved/">Overview</a>
+						</li>
+						<li>
+							<a href="/get-involved/contact/">Contact</a>
+						</li>
+						<li>
+							<a href="/get-involved/about-us/">About Us</a>
+							<ul>
+								<li>
+									<a href="/get-involved/about-us/overview/">
+										Overview, purpose, and 501(c)(3) nonprofit bylaws
+									</a>
+								</li>
+								<li>
+									<a href="/get-involved/about-us/society-history/">Society History</a>
+								</li>
+								<li>
+									<a href="/get-involved/about-us/officers-and-board/">
+										Officers and Board of Directors
+									</a>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<a href="/get-involved/what-we-do/">
+								What we do and how you can get involved
+							</a>
+						</li>
+						<li>
+							<a href="/get-involved/archive-collecting-policy/">
+								Archive Collecting Policy
+							</a>
+						</li>
+						<li>
+							<a href="/get-involved/documents-forms/">Documents/Forms</a>
+							<ul>
+								<li>
+									<a href="/get-involved/documents-forms/membership/">Membership</a>
+								</li>
+								<li>
+									<a href="/get-involved/documents-forms/photo-release/">Photo Release</a>
+								</li>
+								<li>
+									<a href="/get-involved/documents-forms/deed-of-gift/">Deed of Gift</a>
+								</li>
+							</ul>
+						</li>
+						<li>
+							<a href="/get-involved/donate/">Donate</a>
+						</li>
+					</ul>
+				</div>
+			</div>
 
 			<a href="/store/">Store</a>
 		</div>
