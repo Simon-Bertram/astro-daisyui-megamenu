@@ -1,0 +1,39 @@
+---
+import type { NavLink } from '../../data/navigation'
+
+interface Props {
+	items: NavLink[]
+}
+
+const { items } = Astro.props
+
+const standaloneLinks = items.filter((link) => !link.children?.length)
+const groupedColumns = items.filter((link) => link.children?.length)
+---
+
+<ul class="menu w-full">
+	{
+		standaloneLinks.map((link) => (
+			<li>
+				<a href={link.href}>{link.label}</a>
+			</li>
+		))
+	}
+</ul>
+
+{
+	groupedColumns.map((group) => (
+		<ul class="menu w-full">
+			<li>
+				<h2 class="menu-title">
+					<a href={group.href}>{group.label}</a>
+				</h2>
+			</li>
+			{group.children?.map((child) => (
+				<li>
+					<a href={child.href}>{child.label}</a>
+				</li>
+			))}
+		</ul>
+	))
+}

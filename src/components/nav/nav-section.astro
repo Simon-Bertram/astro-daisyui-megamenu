@@ -1,0 +1,25 @@
+---
+import type { NavSection } from '../../data/navigation'
+import NavColumns from './nav-columns.astro'
+import NavList from './nav-list.astro'
+
+interface Props {
+	section: NavSection
+}
+
+const { section } = Astro.props
+const { id, label, layout, items } = section
+---
+
+<button popovertarget={id}>{label}</button>
+<div id={id} popover>
+	<div class="flex max-sm:flex-col items-start">
+		{
+			layout === 'columns' ? (
+				<NavColumns items={items} />
+			) : (
+				<NavList layout={layout} items={items} />
+			)
+		}
+	</div>
+</div>
