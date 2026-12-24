@@ -9,31 +9,43 @@ const { items } = Astro.props
 
 const standaloneLinks = items.filter((link) => !link.children?.length)
 const groupedColumns = items.filter((link) => link.children?.length)
+
+// Desktop renders as a table: one heading row plus one row per link. Every column
+// subgrids onto the shared rows so links align across columns, with or without a heading.
+const maxChildren = Math.max(0, ...groupedColumns.map((group) => group.children?.length ?? 0))
+const gridRows = 1 + Math.max(standaloneLinks.length, maxChildren)
+
+const columnClass = 'menu w-full md:grid md:grid-rows-subgrid md:row-span-(--rows) md:gap-y-0'
 ---
 
-<ul class="menu w-full">
+<div
+	class="w-full md:grid md:grid-flow-col md:auto-cols-fr md:grid-rows-[repeat(var(--rows),auto)]"
+	style={`--rows: ${gridRows}`}
+>
+	<ul class:list={[columnClass, "md:before:content-[''] md:before:block"]}>
+		{
+			standaloneLinks.map((link) => (
+				<li>
+					<a href={link.href}>{link.label}</a>
+				</li>
+			))
+		}
+	</ul>
+
 	{
-		standaloneLinks.map((link) => (
-			<li>
-				<a href={link.href}>{link.label}</a>
-			</li>
+		groupedColumns.map((group) => (
+			<ul class:list={[columnClass, 'md:border-s md:border-base-content/10']}>
+				<li>
+					<h3 class="menu-title text-base! font-sans! font-semibold! leading-snug! tracking-wide uppercase text-base-content/70!">
+						{group.label}
+					</h3>
+				</li>
+				{group.children?.map((child) => (
+					<li>
+						<a href={child.href}>{child.label}</a>
+					</li>
+				))}
+			</ul>
 		))
 	}
-</ul>
-
-{
-	groupedColumns.map((group) => (
-		<ul class="menu w-full">
-			<li>
-				<h3 class="menu-title text-base! font-sans! font-semibold! leading-snug! tracking-wide uppercase text-base-content/70!">
-					{group.label}
-				</h3>
-			</li>
-			{group.children?.map((child) => (
-				<li>
-					<a href={child.href}>{child.label}</a>
-				</li>
-			))}
-		</ul>
-	))
-}
+</div>

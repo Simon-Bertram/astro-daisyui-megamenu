@@ -12,7 +12,11 @@ const { id, label, layout, items } = section
 ---
 
 <button popovertarget={id}>{label}</button>
-<div id={id} popover>
+<div
+	id={id}
+	popover
+	class:list={[layout === 'horizontal' && 'md:w-[min(64rem,calc(100vw-2rem))]']}
+>
 	<div class="flex max-sm:flex-col items-start">
 		{
 			layout === 'columns' ? (
