@@ -1,45 +1,49 @@
 ---
-import type { NavLink } from '../../data/navigation'
+import type { NavLink } from "../../data/navigation";
 
 interface Props {
-	layout: 'vertical' | 'horizontal'
-	items: NavLink[]
+  layout: "vertical" | "horizontal";
+  items: NavLink[];
 }
 
-const { layout, items } = Astro.props
+const { layout, items } = Astro.props;
 
-const isHorizontal = layout === 'horizontal'
+const isHorizontal = layout === "horizontal";
 
 // Horizontal layout renders as a table: one header row plus one row per sublink.
-const maxChildren = Math.max(0, ...items.map((link) => link.children?.length ?? 0))
-const gridRows = maxChildren + 1
+const maxChildren = Math.max(
+  0,
+  ...items.map((link) => link.children?.length ?? 0)
+);
+const gridRows = maxChildren + 1;
 
 const listClass = isHorizontal
-	? 'md:grid md:grid-flow-col md:auto-cols-[minmax(7rem,1fr)] md:grid-rows-[repeat(var(--rows),auto)] md:items-start md:[&_a]:whitespace-normal'
-	: 'md:menu-vertical'
+  ? "md:grid md:grid-flow-col md:auto-cols-[minmax(7rem,1fr)] md:grid-rows-[repeat(var(--rows),auto)] md:items-start md:[&_a]:whitespace-normal"
+  : "md:menu-vertical";
 
 const itemClass = isHorizontal
-	? 'md:grid md:grid-cols-1 md:grid-rows-subgrid md:row-span-(--rows) md:border-s md:border-base-content/10 md:px-2 md:first:border-s-0'
-	: undefined
+  ? "md:grid md:grid-cols-1 md:grid-rows-subgrid md:row-span-(--rows) md:border-s md:border-base-content/10 md:px-2 md:first:border-s-0"
+  : undefined;
 
-const subListClass = isHorizontal ? 'md:contents before:hidden' : undefined
+const subListClass = isHorizontal ? "md:contents before:hidden" : undefined;
 ---
 
-<ul class:list={['menu w-full', listClass]} style={isHorizontal ? `--rows: ${gridRows}` : undefined}>
-	{
-		items.map((link) => (
-			<li class:list={itemClass}>
-				<a href={link.href}>{link.label}</a>
-				{link.children?.length ? (
-					<ul class:list={subListClass}>
-						{link.children.map((child) => (
-							<li>
-								<a href={child.href}>{child.label}</a>
-							</li>
-						))}
-					</ul>
-				) : null}
-			</li>
-		))
-	}
+<ul
+  class:list={["menu w-full", listClass]}
+  style={isHorizontal ? `--rows: ${gridRows}` : undefined}
+>
+  {items.map((link) => (
+    <li class:list={itemClass}>
+      <a href={link.href}>{link.label}</a>
+      {link.children?.length ? (
+        <ul class:list={subListClass}>
+          {link.children.map((child) => (
+            <li>
+              <a href={child.href}>{child.label}</a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </li>
+  ))}
 </ul>

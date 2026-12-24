@@ -1,45 +1,52 @@
 ---
-import Icon from './Icon.astro';
-import ThemeToggle from './ThemeToggle.astro';
-import NavSection from './nav/nav-section.astro';
-import { navItems } from '../data/navigation';
+import { navItems } from "../data/navigation";
+import Icon from "./icon.astro";
+import NavSection from "./nav/nav-section.astro";
 
-const megamenuId = 'tehs-megamenu';
+const megamenuId = "tehs-megamenu";
 ---
 
 <div class="navbar bg-base-100 shadow-sm">
-	<div class="navbar-start">
-		<a href="/" class="btn btn-ghost text-left text-wrap h-auto min-h-12 gap-2 px-2">
-			<Icon icon="terminal-window" color="var(--accent-regular)" size="1.6em" gradient />
-			<span class="leading-tight">
-				Tredyffrin Easttown<br />
-				Historical Society
-			</span>
-		</a>
-	</div>
+  <div class="navbar-start">
+    <a
+      href="/"
+      class="btn btn-ghost h-auto min-h-12 gap-2 px-2 text-left text-wrap"
+    >
+      <Icon
+        icon="terminal-window"
+        color="var(--accent-regular)"
+        size="1.6em"
+        gradient
+      />
+      <span class="leading-tight">
+        Tredyffrin Easttown
+        <br />
+        Historical Society
+      </span>
+    </a>
+  </div>
 
-	<div class="navbar-center">
-		<div
-			class="megamenu megamenu-wide max-sm:megamenu-vertical w-full border border-base-300 p-2"
-			id={megamenuId}
-			popover
-		>
-			<span class="megamenu-active"></span>
+  <div class="navbar-center">
+    <div
+      class="megamenu megamenu-wide max-sm:megamenu-vertical border-base-300 w-full border p-2"
+      id={megamenuId}
+      popover
+    >
+      <span class="megamenu-active"></span>
 
-			{
-				navItems.map((item) =>
-					item.type === 'link' ? (
-						<a href={item.href}>{item.label}</a>
-					) : (
-						<NavSection section={item} />
-					),
-				)
-			}
-		</div>
-	</div>
+      {navItems.map((item) =>
+        item.type === "link" ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <NavSection section={item} />
+        )
+      )}
+    </div>
+  </div>
 
-	<div class="navbar-end gap-2">
-		<ThemeToggle />
-		<button class="btn sm:hidden" popovertarget={megamenuId}>Menu</button>
-	</div>
+  <div class="navbar-end gap-2">
+    <button class="btn sm:hidden" popovertarget={megamenuId}>
+      Menu
+    </button>
+  </div>
 </div>

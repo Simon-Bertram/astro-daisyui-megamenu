@@ -1,0 +1,8 @@
+import { defineConfig } from "oxfmt";
+import ultracite from "ultracite/oxfmt";
+
+export default defineConfig({
+  ...ultracite,
+  astro: true,
+  ignorePatterns: [".astro/**", "dist/**", "package-lock.json"],
+});

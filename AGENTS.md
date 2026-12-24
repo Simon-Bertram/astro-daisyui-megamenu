@@ -1,14 +1,14 @@
-# AGENTS.md
+# [AGENTS.md](http://AGENTS.md)
 
 Guidance for AI agents working in this repository.
 
 ## Project overview
 
-A website for the Tredyffrin Easttown Historical Society, built with Astro 7, Tailwind CSS 4 (`@tailwindcss/vite`) and daisyUI 5. The main feature is a daisyUI megamenu.
+A a daisyUI megamenu built with Astro 7, Tailwind CSS 4 (`@tailwindcss/vite`) and daisyUI 5.
 
 Key paths:
 
-- `src/components/Nav.astro`: navbar and megamenu shell
+- `src/components/nav.astro`: navbar and megamenu shell
 - `src/components/nav/`: `nav-list.astro`, `nav-section.astro`, `nav-columns.astro`
 - `src/data/navigation.ts`: navigation data
 - `src/styles/global.css`: Tailwind and daisyUI setup
@@ -68,5 +68,42 @@ If a server errors, needs auth, or returns no match, continue from the existing 
 
 - Use semantic HTML and meet WCAG 2.2 AA.
 - Ultracite (Oxlint + Oxfmt) decides formatting. Don't override it.
-- Run `pnpm check` and `pnpm typecheck` before committing, and report failures instead of bypassing hooks.
+- Use npm. `package-lock.json` is the only lockfile. Scripts: `npm run dev`, `npm run build`, `npm run check` (Ultracite), `npm run typecheck` (`astro check`).
+- Run `npm run check` and `npm run typecheck` before committing, and report failures instead of bypassing hooks.
 - For UI changes, verify the affected routes at `localhost:4321`. Check console errors and keyboard focus, and say what was checked.
+
+<!-- BEGIN:ultracite-agent-rules -->
+
+# Ultracite
+
+This project lints and formats its code with Ultracite, which runs Oxlint + Oxfmt. The linter enforces the rules, so they aren't listed here. Run it and fix what it reports.
+
+## Commands
+
+- `npx ultracite fix` formats the code and applies the fixes the linter can make itself.
+- `npx ultracite check` reports what's left and changes nothing.
+- `npx ultracite doctor` checks the setup when a command won't run.
+
+`fix` and `check` take file paths, such as `npx ultracite fix src/app.ts`. Use these commands instead of calling the linter or formatter directly, so the project's config applies.
+
+## After you edit code
+
+1. Run `fix` on the files you changed. Don't format by hand or with another tool.
+2. Change the code to resolve whatever it still reports.
+3. Run `check` on those files before you call the work done.
+
+Leave problems in code you didn't touch, and say that you saw them.
+
+## Fixing what it reports
+
+- Fix the code, not the report. Write it the way the rule asks. Rewording a comment, renaming something or splitting a string until the rule stops matching isn't a fix.
+- Don't add a disable comment, change the lint config, or use `any` or a type assertion to get past a rule, unless you're asked to.
+- When a rule reports a bug, such as a promise nobody awaits, fix the behavior instead of hiding it.
+- If a fix would change what the code does and that may not be wanted, stop and ask. Adding a hook dependency changes when an effect runs, making a lazy `import()` static changes when a module loads, and hoisting a regex with the `g` flag shares its position between calls.
+- If the usual fix doesn't fit, leave the code and say why: a TODO that's still true, a long function that reads clearly from top to bottom, an order the code depends on.
+- Make a clickable `<div>` a `<button>` or a link. Don't give the `<div>` a `role` and a key handler.
+- Break an import cycle by moving the shared code into a module both sides import.
+
+Configuration, presets and upgrades are covered by the `ultracite` skill, if you have it, and by https://www.ultracite.ai/llms.txt.
+
+<!-- END:ultracite-agent-rules -->

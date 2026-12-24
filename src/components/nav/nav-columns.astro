@@ -1,51 +1,44 @@
 ---
-import type { NavLink } from '../../data/navigation'
+import type { NavLink } from "../../data/navigation";
 
 interface Props {
-	items: NavLink[]
+  items: NavLink[];
 }
 
-const { items } = Astro.props
+const { items } = Astro.props;
 
-const standaloneLinks = items.filter((link) => !link.children?.length)
-const groupedColumns = items.filter((link) => link.children?.length)
+const standaloneLinks = items.filter((link) => !link.children?.length);
+const groupedColumns = items.filter((link) => link.children?.length);
 
-// Desktop renders as a table: one heading row plus one row per link. Every column
-// subgrids onto the shared rows so links align across columns, with or without a heading.
-const maxChildren = Math.max(0, ...groupedColumns.map((group) => group.children?.length ?? 0))
-const gridRows = 1 + Math.max(standaloneLinks.length, maxChildren)
-
-const columnClass = 'menu w-full md:grid md:grid-rows-subgrid md:row-span-(--rows) md:gap-y-0'
+// Desktop shares only a heading row across columns, so first links align while each
+// column's links keep their own spacing. The standalone column leaves the heading row empty.
+const columnClass = "p-2 md:grid md:grid-rows-subgrid md:row-span-2";
+const listClass = "menu w-full p-0";
 ---
 
-<div
-	class="w-full md:grid md:grid-flow-col md:auto-cols-fr md:grid-rows-[repeat(var(--rows),auto)]"
-	style={`--rows: ${gridRows}`}
->
-	<ul class:list={[columnClass, "md:before:content-[''] md:before:block"]}>
-		{
-			standaloneLinks.map((link) => (
-				<li>
-					<a href={link.href}>{link.label}</a>
-				</li>
-			))
-		}
-	</ul>
+<div class="w-full md:grid md:auto-cols-fr md:grid-flow-col md:grid-rows-[auto_1fr]">
+  <div class={columnClass}>
+    <ul class:list={[listClass, "md:row-start-2"]}>
+      {standaloneLinks.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
 
-	{
-		groupedColumns.map((group) => (
-			<ul class:list={[columnClass, 'md:border-s md:border-base-content/10']}>
-				<li>
-					<h3 class="menu-title text-base! font-sans! font-semibold! leading-snug! tracking-wide uppercase text-base-content/70!">
-						{group.label}
-					</h3>
-				</li>
-				{group.children?.map((child) => (
-					<li>
-						<a href={child.href}>{child.label}</a>
-					</li>
-				))}
-			</ul>
-		))
-	}
+  {groupedColumns.map((group) => (
+    <div class:list={[columnClass, "md:border-base-content/10 md:border-s"]}>
+      <h3 class="menu-title text-base-content/70! font-sans! text-base! leading-snug! font-semibold! tracking-wide uppercase">
+        {group.label}
+      </h3>
+      <ul class={listClass}>
+        {group.children?.map((child) => (
+          <li>
+            <a href={child.href}>{child.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
 </div>
