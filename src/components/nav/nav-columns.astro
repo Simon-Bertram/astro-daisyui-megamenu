@@ -25,9 +25,9 @@ const groupedColumns = items.filter((link) => link.children?.length)
 	groupedColumns.map((group) => (
 		<ul class="menu w-full">
 			<li>
-				<h2 class="menu-title">
-					<a href={group.href}>{group.label}</a>
-				</h2>
+				<h3 class="menu-title text-base! font-sans! font-semibold! leading-snug! tracking-wide uppercase text-base-content/70!">
+					{group.label}
+				</h3>
 			</li>
 			{group.children?.map((child) => (
 				<li>
