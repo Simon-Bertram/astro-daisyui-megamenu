@@ -15,9 +15,13 @@ const { id, label, layout, items } = section;
 <div
   id={id}
   popover
-  class:list={[layout === "horizontal" && "md:w-[min(64rem,calc(100vw-2rem))]"]}
+  class:list={[
+    layout === "horizontal" && "md:w-[min(64rem,calc(100vw-2rem))]",
+    layout === "vertical" &&
+      "md:w-max md:min-w-56 md:[position-anchor:auto] md:[position-area:block-end_span-inline-end]",
+  ]}
 >
-  <div class="flex items-start max-sm:flex-col">
+  <div class="flex items-start p-6 max-sm:flex-col">
     {layout === "columns" ? (
       <NavColumns items={items} />
     ) : (
