@@ -21,7 +21,12 @@ const listClass = "menu w-full p-0";
     <ul class:list={[listClass, "md:row-start-2"]}>
       {standaloneLinks.map((link) => (
         <li>
-          <a href={link.href}>{link.label}</a>
+          <a
+            href={link.href}
+            aria-current={link.href === Astro.url.pathname ? "page" : undefined}
+          >
+            {link.label}
+          </a>
         </li>
       ))}
     </ul>
@@ -35,7 +40,14 @@ const listClass = "menu w-full p-0";
       <ul class={listClass}>
         {group.children?.map((child) => (
           <li>
-            <a href={child.href}>{child.label}</a>
+            <a
+              href={child.href}
+              aria-current={
+                child.href === Astro.url.pathname ? "page" : undefined
+              }
+            >
+              {child.label}
+            </a>
           </li>
         ))}
       </ul>

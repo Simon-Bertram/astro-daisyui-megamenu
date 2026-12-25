@@ -34,12 +34,24 @@ const subListClass = isHorizontal ? "md:contents before:hidden" : undefined;
 >
   {items.map((link) => (
     <li class:list={itemClass}>
-      <a href={link.href}>{link.label}</a>
+      <a
+        href={link.href}
+        aria-current={link.href === Astro.url.pathname ? "page" : undefined}
+      >
+        {link.label}
+      </a>
       {link.children?.length ? (
         <ul class:list={subListClass}>
           {link.children.map((child) => (
             <li>
-              <a href={child.href}>{child.label}</a>
+              <a
+                href={child.href}
+                aria-current={
+                  child.href === Astro.url.pathname ? "page" : undefined
+                }
+              >
+                {child.label}
+              </a>
             </li>
           ))}
         </ul>

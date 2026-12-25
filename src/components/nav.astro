@@ -6,7 +6,7 @@ import NavSection from "./nav/nav-section.astro";
 const megamenuId = "tehs-megamenu";
 ---
 
-<div class="navbar bg-base-100 shadow-sm">
+<div class="navbar bg-base-100 text-base-content shadow-sm [--link-color:var(--color-base-content)]">
   <div class="navbar-start">
     <a
       href="/"
@@ -28,7 +28,7 @@ const megamenuId = "tehs-megamenu";
 
   <div class="navbar-center">
     <div
-      class="megamenu megamenu-wide max-sm:megamenu-vertical border-base-300 w-full border p-2"
+      class="megamenu megamenu-wide max-sm:megamenu-vertical border-base-300 [&_.menu_a:focus-visible]:outline-base-content w-full border p-2 [&_.menu_a:focus-visible]:outline-2 [&_.menu_a:focus-visible]:outline-offset-2 [&_.menu_a:focus-visible]:outline-solid"
       id={megamenuId}
       popover
     >
@@ -36,7 +36,12 @@ const megamenuId = "tehs-megamenu";
 
       {navItems.map((item) =>
         item.type === "link" ? (
-          <a href={item.href}>{item.label}</a>
+          <a
+            href={item.href}
+            aria-current={item.href === Astro.url.pathname ? "page" : undefined}
+          >
+            {item.label}
+          </a>
         ) : (
           <NavSection section={item} />
         )

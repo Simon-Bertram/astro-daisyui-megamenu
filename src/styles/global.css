@@ -107,8 +107,10 @@ img {
   height: auto;
 }
 
-a {
-  color: var(--link-color);
+@layer base {
+  a {
+    color: var(--link-color);
+  }
 }
 
 h1,
