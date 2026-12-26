@@ -1,9 +1,11 @@
 ---
 import { navItems } from "../data/navigation";
 import Icon from "./icon.astro";
+import NavMobile from "./nav/nav-mobile.astro";
 import NavSection from "./nav/nav-section.astro";
 
 const megamenuId = "tehs-megamenu";
+const mobileMenuId = "tehs-mobile-menu";
 ---
 
 <div class="navbar bg-base-100 text-base-content shadow-sm [--link-color:var(--color-base-content)]">
@@ -28,7 +30,7 @@ const megamenuId = "tehs-megamenu";
 
   <div class="navbar-center">
     <div
-      class="megamenu megamenu-wide max-sm:megamenu-vertical border-base-300 [&_.menu_a:focus-visible]:outline-base-content w-full border p-2 [&_.menu_a:focus-visible]:outline-2 [&_.menu_a:focus-visible]:outline-offset-2 [&_.menu_a:focus-visible]:outline-solid"
+      class="megamenu megamenu-wide border-base-300 [&_.menu_a:focus-visible]:outline-base-content w-full border p-2 max-sm:hidden [&_.menu_a:focus-visible]:outline-2 [&_.menu_a:focus-visible]:outline-offset-2 [&_.menu_a:focus-visible]:outline-solid"
       id={megamenuId}
       popover
     >
@@ -50,8 +52,17 @@ const megamenuId = "tehs-megamenu";
   </div>
 
   <div class="navbar-end gap-2">
-    <button class="btn sm:hidden" popovertarget={megamenuId}>
-      Menu
+    <button
+      type="button"
+      class="btn btn-square btn-ghost min-h-12 min-w-12 sm:hidden"
+      popovertarget={mobileMenuId}
+      aria-label="Menu"
+      aria-controls={mobileMenuId}
+      style="anchor-name: --tehs-mobile-menu"
+    >
+      <Icon icon="list" size="1.5em" />
     </button>
   </div>
 </div>
+
+<NavMobile id={mobileMenuId} />

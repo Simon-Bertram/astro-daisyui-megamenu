@@ -1,0 +1,48 @@
+---
+import { navItems } from "../../data/navigation";
+import NavColumns from "./nav-columns.astro";
+import NavList from "./nav-list.astro";
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const accordionName = "tehs-mobile-nav";
+---
+
+<nav
+  id={id}
+  popover
+  aria-label="Site"
+  class="bg-base-100 text-base-content border-base-300 fixed inset-x-0 bottom-auto m-0 h-fit max-h-[calc(100dvh-5rem)] w-screen max-w-none overflow-y-auto rounded-none border-y p-3 opacity-100 shadow-md [--link-color:var(--color-base-content)] sm:hidden"
+  style="position-anchor: --tehs-mobile-menu; top: anchor(bottom); bottom: auto;"
+>
+  {navItems.map((item, index) => (
+    <>
+      {index > 0 ? <div class="divider my-2"></div> : null}
+      {item.type === "link" ? (
+        <a
+          href={item.href}
+          class="focus-visible:outline-base-content min-h-11 items-center px-4 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid max-sm:flex"
+          aria-current={item.href === Astro.url.pathname ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ) : (
+        <details class="collapse-arrow collapse" name={accordionName}>
+          <summary class="collapse-title min-h-11 font-semibold">
+            {item.label}
+          </summary>
+          <div class="collapse-content px-0">
+            {item.layout === "columns" ? (
+              <NavColumns items={item.items} size="lg" />
+            ) : (
+              <NavList layout={item.layout} items={item.items} size="lg" />
+            )}
+          </div>
+        </details>
+      )}
+    </>
+  ))}
+</nav>

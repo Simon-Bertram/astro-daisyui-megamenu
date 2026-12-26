@@ -115,12 +115,22 @@ export const navItems: NavItem[] = [
     type: "section",
     id: "nav-get-involved",
     label: "Get Involved",
-    layout: "horizontal",
+    layout: "columns",
     items: [
       { label: "Overview", href: "/get-involved/" },
       { label: "Contact", href: "/get-involved/contact/" },
+      { label: "About Us", href: "/get-involved/about-us/" },
       {
-        label: "About Us",
+        label: "What we do and how you can get involved",
+        href: "/get-involved/what-we-do/",
+      },
+      {
+        label: "Archive Collecting Policy",
+        href: "/get-involved/archive-collecting-policy/",
+      },
+      { label: "Donate", href: "/get-involved/donate/" },
+      {
+        label: "The Historical Society",
         href: "/get-involved/about-us/",
         children: [
           {
@@ -138,15 +148,7 @@ export const navItems: NavItem[] = [
         ],
       },
       {
-        label: "What we do and how you can get involved",
-        href: "/get-involved/what-we-do/",
-      },
-      {
-        label: "Archive Collecting Policy",
-        href: "/get-involved/archive-collecting-policy/",
-      },
-      {
-        label: "Documents/Forms",
+        label: "Documents / Forms",
         href: "/get-involved/documents-forms/",
         children: [
           {
@@ -163,7 +165,6 @@ export const navItems: NavItem[] = [
           },
         ],
       },
-      { label: "Donate", href: "/get-involved/donate/" },
     ],
   },
   {

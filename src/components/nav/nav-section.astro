@@ -11,12 +11,7 @@ const { section } = Astro.props;
 const { id, label, layout, items } = section;
 ---
 
-<button
-  popovertarget={id}
-  class="max-sm:text-base-content/70 after:opacity-100"
->
-  {label}
-</button>
+<button popovertarget={id}>{label}</button>
 <div
   id={id}
   popover
@@ -26,7 +21,7 @@ const { id, label, layout, items } = section;
       "md:w-max md:min-w-56 md:[position-anchor:auto] md:[position-area:block-end_span-inline-end]",
   ]}
 >
-  <div class="flex items-start p-6 max-sm:flex-col">
+  <div class="flex items-start p-6">
     {layout === "columns" ? (
       <NavColumns items={items} />
     ) : (

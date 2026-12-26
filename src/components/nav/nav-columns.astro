@@ -3,22 +3,35 @@ import type { NavLink } from "../../data/navigation";
 
 interface Props {
   items: NavLink[];
+  size?: "md" | "lg";
 }
 
-const { items } = Astro.props;
+const { items, size = "md" } = Astro.props;
+const isLarge = size === "lg";
 
 const standaloneLinks = items.filter((link) => !link.children?.length);
 const groupedColumns = items.filter((link) => link.children?.length);
 
 // Desktop shares only a heading row across columns, so first links align while each
 // column's links keep their own spacing. The standalone column leaves the heading row empty.
-const columnClass = "px-4 md:grid md:grid-rows-subgrid md:row-span-2";
-const listClass = "menu w-full p-0";
+const columnClass = isLarge
+  ? "px-0"
+  : "px-4 md:grid md:grid-rows-subgrid md:row-span-2";
+const listClass = isLarge
+  ? "menu menu-lg w-full p-0 [&_a]:min-h-11 [&_a]:whitespace-normal"
+  : "menu w-full p-0";
 ---
 
-<div class="w-full md:grid md:auto-cols-fr md:grid-flow-col md:grid-rows-[auto_1fr]">
+<div
+  class:list={[
+    "w-full",
+    isLarge
+      ? "max-sm:flex max-sm:flex-col max-sm:gap-4"
+      : "md:grid md:auto-cols-fr md:grid-flow-col md:grid-rows-[auto_1fr]",
+  ]}
+>
   <div class={columnClass}>
-    <ul class:list={[listClass, "md:row-start-2"]}>
+    <ul class:list={[listClass, !isLarge && "md:row-start-2"]}>
       {standaloneLinks.map((link) => (
         <li>
           <a
@@ -33,24 +46,50 @@ const listClass = "menu w-full p-0";
   </div>
 
   {groupedColumns.map((group) => (
-    <div class:list={[columnClass, "md:border-base-content/10 md:border-s"]}>
+    <div
+      class:list={[
+        columnClass,
+        !isLarge && "md:border-base-content/10 md:border-s",
+      ]}
+    >
       <h3 class="menu-title text-base-content/70! font-sans! text-base! leading-snug! font-semibold! tracking-wide uppercase">
         {group.label}
       </h3>
-      <ul class={listClass}>
-        {group.children?.map((child) => (
+      {isLarge ? (
+        <ul class={listClass}>
           <li>
-            <a
-              href={child.href}
-              aria-current={
-                child.href === Astro.url.pathname ? "page" : undefined
-              }
-            >
-              {child.label}
-            </a>
+            <ul>
+              {group.children?.map((child) => (
+                <li>
+                  <a
+                    href={child.href}
+                    aria-current={
+                      child.href === Astro.url.pathname ? "page" : undefined
+                    }
+                  >
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </li>
-        ))}
-      </ul>
+        </ul>
+      ) : (
+        <ul class={listClass}>
+          {group.children?.map((child) => (
+            <li>
+              <a
+                href={child.href}
+                aria-current={
+                  child.href === Astro.url.pathname ? "page" : undefined
+                }
+              >
+                {child.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   ))}
 </div>
