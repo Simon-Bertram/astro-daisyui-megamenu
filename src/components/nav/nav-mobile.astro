@@ -5,17 +5,22 @@ import NavList from "./nav-list.astro";
 
 interface Props {
   id: string;
+  focusVisibleClass?: string;
 }
 
-const { id } = Astro.props;
+const { id, focusVisibleClass } = Astro.props;
 const accordionName = "tehs-mobile-nav";
 ---
 
 <nav
   id={id}
   popover
+  data-nav-disclosure
   aria-label="Site"
-  class="bg-base-100 text-base-content border-base-300 fixed inset-x-0 bottom-auto m-0 h-fit max-h-[calc(100dvh-5rem)] w-screen max-w-none overflow-y-auto rounded-none border-y p-3 opacity-100 shadow-md [--link-color:var(--color-base-content)] lg:hidden"
+  class:list={[
+    "bg-base-100 text-base-content border-base-300 fixed inset-x-0 bottom-auto m-0 h-fit max-h-[calc(100dvh-5rem)] w-screen max-w-none overflow-y-auto rounded-none border-y p-3 opacity-100 shadow-md [--link-color:var(--color-base-content)] lg:hidden",
+    focusVisibleClass,
+  ]}
   style="position-anchor: --tehs-mobile-menu; top: anchor(bottom); bottom: auto;"
 >
   {navItems.map((item, index) => (
@@ -24,7 +29,7 @@ const accordionName = "tehs-mobile-nav";
       {item.type === "link" ? (
         <a
           href={item.href}
-          class="focus-visible:outline-base-content flex min-h-11 items-center px-4 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid"
+          class="flex min-h-11 items-center px-4 font-semibold"
           aria-current={item.href === Astro.url.pathname ? "page" : undefined}
         >
           {item.label}
@@ -36,7 +41,11 @@ const accordionName = "tehs-mobile-nav";
           </summary>
           <div class="collapse-content px-0">
             {item.layout === "columns" ? (
-              <NavColumns items={item.items} size="lg" />
+              <NavColumns
+                items={item.items}
+                size="lg"
+                idPrefix={`mobile-${item.id}`}
+              />
             ) : (
               <NavList layout={item.layout} items={item.items} size="lg" />
             )}

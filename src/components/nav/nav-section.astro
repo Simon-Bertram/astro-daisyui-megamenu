@@ -9,12 +9,23 @@ interface Props {
 
 const { section } = Astro.props;
 const { id, label, layout, items } = section;
+const triggerId = `${id}-trigger`;
 ---
 
-<button popovertarget={id}>{label}</button>
+<button
+  type="button"
+  id={triggerId}
+  popovertarget={id}
+  aria-controls={id}
+  aria-expanded="false"
+>
+  {label}
+</button>
 <div
   id={id}
   popover
+  data-nav-disclosure
+  aria-labelledby={triggerId}
   class:list={[
     layout === "horizontal" && "md:w-[min(64rem,calc(100vw-2rem))]",
     layout === "vertical" &&
@@ -23,7 +34,7 @@ const { id, label, layout, items } = section;
 >
   <div class="flex items-start p-6">
     {layout === "columns" ? (
-      <NavColumns items={items} />
+      <NavColumns items={items} idPrefix={id} />
     ) : (
       <NavList layout={layout} items={items} />
     )}

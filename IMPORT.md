@@ -132,6 +132,16 @@ Check current daisyUI 5 docs before changing plugin options. Useful options when
 
 This demo uses daisyUI 5.8.x with unprefixed classes: `navbar`, `navbar-start`, `navbar-center`, `navbar-end`, `megamenu`, `megamenu-wide`, `megamenu-active`, `menu`, `menu-lg`, `menu-vertical`, `menu-title`, `collapse`, `collapse-arrow`, `collapse-title`, `collapse-content`, `btn`, `btn-ghost`, `btn-square`, `divider`, plus semantic colors such as `bg-base-100`, `text-base-content`, `border-base-300`.
 
+This demo pins daisyUI to the light theme:
+
+```css
+@plugin "daisyui" {
+  themes: light --default;
+}
+```
+
+On `te-history`, map a custom daisyUI theme to Curated Manuscript colors instead of copying this light-only pin.
+
 A megamenu needs the `megamenu-active` span, a unique popover `id` matching each `popovertarget`, and at most 10 popovers. Direct child `<a>` elements are valid top-level items.
 
 Runtime assumptions:
@@ -279,6 +289,20 @@ Live `te-history` routes:
 
 Update `navFallback.ts` to the same hrefs the header renders. Keep footer `secondaryLinks` working through `flattenPageLinks`.
 
+## Accessibility contract
+
+`te-history` should inherit this megamenu accessibility behavior. Keep host layout chrome, and copy the nav semantics below.
+
+- Keep the skip link to `#main` in the host layout (`Layout.astro`). The demo skip link lives in `base-layout.astro` because this repo owns its pages.
+- Give `#main` `tabindex="-1"` so the skip link can move focus into the page.
+- Wrap the desktop megamenu in `<nav aria-label="Site">` inside `<header>`. Keep the mobile `<nav aria-label="Site">`.
+- Desktop section triggers and the mobile menu toggle use `type="button"`, `aria-controls`, and `aria-expanded`. Sync `aria-expanded` from each popover `toggle` event. Prefer a clear mobile name (`Menu` / `Close menu`) together with the expanded state.
+- Name each section popover with `aria-labelledby` pointing at its trigger.
+- Render column group labels as links to the group `href`, with child links in a list labelled by that parent. Do not inject `h3` group titles into the page outline.
+- Restore a 2px `focus-visible` outline on menu links, section buttons, and accordion summaries. daisyUI `.menu` removes the default outline.
+- Close open megamenu section popovers and the mobile popover when the `lg` / `64rem` breakpoint changes.
+- Keep daisyUI on a single theme that matches the page, or map the host theme so nav and page colors stay consistent.
+
 ## Chrome that must survive
 
 Keep these `te-history` behaviors:
@@ -288,9 +312,9 @@ Keep these `te-history` behaviors:
 - Skip link to `#main` in `Layout.astro`
 - Mobile overlay accessibility in `SiteHeader.astro`: `aria-expanded`, `aria-controls`, Escape to close, `inert` on `main` and `footer` while the overlay is open, `inert` on the closed panel, focus return to the toggle, and close when the viewport reaches desktop
 
-The demo mobile menu is a `popover` anchored under the menu button. You may reuse that accordion markup from `nav-mobile.astro`. Keep the host overlay contract if you keep the current toggle script. Restore search inside the open mobile panel.
+The demo mobile menu is a `popover` anchored under the menu button. You may reuse that accordion markup from `nav-mobile.astro`. Keep the host overlay contract if you keep the current toggle script. Restore search inside the open mobile panel. Carry over the demo disclosure attributes, group parent links, focus outlines, and popover close on breakpoint change.
 
-Replace `Navlinks.astro` details menus. Keep keyboard access: Tab through logo, search, section buttons, and links; Escape closes an open panel; visible focus on megamenu links. This demo uses `focus-visible` outlines on menu links.
+Replace `Navlinks.astro` details menus. Keep keyboard access: Tab through logo, search, section buttons, and links; Escape closes an open panel; visible focus on megamenu links. This demo uses `focus-visible` outlines on menu links, section buttons, and accordion summaries.
 
 ## Verification checklist
 
@@ -300,6 +324,8 @@ Desktop (`lg` / `64rem` and up):
 
 - [ ] Five intended top-level items render from Sanity or fallback
 - [ ] Each section opens its popover; Store-style direct links navigate
+- [ ] Section buttons expose `aria-expanded` and `aria-controls`; panels are named by the trigger
+- [ ] Column group labels are links to the group pages
 - [ ] Column and list layouts match the imported components
 - [ ] Current page sets `aria-current="page"` using slash-normalized hrefs
 - [ ] Search stays usable in the header
@@ -309,13 +335,15 @@ Mobile (below `64rem`):
 
 - [ ] Desktop megamenu is hidden
 - [ ] Menu toggle opens the overlay; search remains reachable
+- [ ] Toggle `aria-expanded` and name update with the overlay state
 - [ ] Accordion sections expand; one section open at a time if you keep `name` on `details`
 - [ ] `main` and `footer` are `inert` while open
 - [ ] Escape closes the overlay and returns focus to the toggle
 
 Keyboard and quality:
 
-- [ ] Tab order is logical; focus is visible
+- [ ] Tab order is logical; focus is visible on links, buttons, and accordion summaries
+- [ ] Open popovers close when the viewport crosses `64rem`
 - [ ] No console errors
 - [ ] `bun run check` passes
 - [ ] Catalog pages (`/images`, `/documents`, `/research`, `/search`) look unchanged outside the header
@@ -339,11 +367,11 @@ Keep:
 Do:
 1. Add daisyUI 5 with bun add daisyui. Keep @tailwindcss/vite, @import "tailwindcss", and @plugin "@tailwindcss/typography". Add @plugin "daisyui".
 2. Map daisyUI theme tokens to Curated Manuscript colors and scope daisyUI so --color-primary on the rest of the site stays burgundy.
-3. Port nav.astro, nav-section, nav-list, nav-columns, and nav-mobile into the existing header. Replace Navlinks details-dropdowns.
+3. Port nav.astro, nav-section, nav-list, nav-columns, and nav-mobile into the existing header. Replace Navlinks details-dropdowns. Keep the skip link in Layout.astro. Carry over desktop nav landmark, aria-expanded/aria-controls, named popovers, group parent links, 2px focus-visible outlines, and popover close on breakpoint change.
 4. Drive items from Sanity siteNavigation with navFallback.ts. Flatten three-level demo groups unless Studio schema is extended in studio-tehs-document-db.
 5. Use only hrefs that exist on this site or are intentionally stubbed. Demo paths such as /news-events/ and /store/ must not ship as live 404s.
 6. Match current-page detection to te-history hrefs (no trailing slash).
-7. Verify desktop megamenu, mobile accordion, search, keyboard focus, and unchanged page chrome at the local te-history URL.
+7. Verify desktop megamenu, mobile accordion, search, keyboard focus, disclosure state, group parent links, resize close, and unchanged page chrome at the local te-history URL.
 
 Do not copy the demo layout, portfolio pages, content collections, grid, backgrounds, or portfolio CSS.
 ```

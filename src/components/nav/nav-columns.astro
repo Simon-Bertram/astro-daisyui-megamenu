@@ -4,9 +4,10 @@ import type { NavLink } from "../../data/navigation";
 interface Props {
   items: NavLink[];
   size?: "md" | "lg";
+  idPrefix?: string;
 }
 
-const { items, size = "md" } = Astro.props;
+const { items, size = "md", idPrefix = "nav-group" } = Astro.props;
 const isLarge = size === "lg";
 
 const standaloneLinks = items.filter((link) => !link.children?.length);
@@ -20,6 +21,13 @@ const columnClass = isLarge
 const listClass = isLarge
   ? "menu menu-lg w-full p-0 [&_a]:min-h-11 [&_a]:whitespace-normal"
   : "menu w-full p-0";
+
+const groupLabelId = (href: string) => {
+  const slug = href
+    .replaceAll(/[^a-zA-Z0-9]+/gu, "-")
+    .replaceAll(/^-|-$/gu, "");
+  return `${idPrefix}-${slug}`;
+};
 ---
 
 <div
@@ -45,20 +53,64 @@ const listClass = isLarge
     </ul>
   </div>
 
-  {groupedColumns.map((group) => (
-    <div
-      class:list={[
-        columnClass,
-        !isLarge && "md:border-base-content/10 md:border-s",
-      ]}
-    >
-      <h3 class="menu-title text-base-content/70! font-sans! text-base! leading-snug! font-semibold! tracking-wide uppercase">
-        {group.label}
-      </h3>
-      {isLarge ? (
-        <ul class={listClass}>
-          <li>
-            <ul>
+  {groupedColumns.map((group) => {
+    const labelId = groupLabelId(group.href);
+
+    return (
+      <div
+        class:list={[
+          columnClass,
+          !isLarge && "md:border-base-content/10 md:border-s",
+        ]}
+      >
+        {isLarge ? (
+          <ul class={listClass}>
+            <li>
+              <a
+                id={labelId}
+                href={group.href}
+                aria-current={
+                  group.href === Astro.url.pathname ? "page" : undefined
+                }
+              >
+                {group.label}
+              </a>
+              <ul aria-labelledby={labelId}>
+                {group.children?.map((child) => (
+                  <li>
+                    <a
+                      href={child.href}
+                      aria-current={
+                        child.href === Astro.url.pathname ? "page" : undefined
+                      }
+                    >
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          </ul>
+        ) : (
+          <>
+            <ul class="menu w-full p-0">
+              <li>
+                <a
+                  id={labelId}
+                  href={group.href}
+                  class="font-semibold"
+                  aria-current={
+                    group.href === Astro.url.pathname ? "page" : undefined
+                  }
+                >
+                  {group.label}
+                </a>
+              </li>
+            </ul>
+            <ul
+              class:list={[listClass, "md:row-start-2"]}
+              aria-labelledby={labelId}
+            >
               {group.children?.map((child) => (
                 <li>
                   <a
@@ -72,24 +124,9 @@ const listClass = isLarge
                 </li>
               ))}
             </ul>
-          </li>
-        </ul>
-      ) : (
-        <ul class={listClass}>
-          {group.children?.map((child) => (
-            <li>
-              <a
-                href={child.href}
-                aria-current={
-                  child.href === Astro.url.pathname ? "page" : undefined
-                }
-              >
-                {child.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  ))}
+          </>
+        )}
+      </div>
+    );
+  })}
 </div>

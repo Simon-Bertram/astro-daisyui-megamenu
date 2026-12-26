@@ -2,9 +2,15 @@
 import BaseLayout from "../layouts/base-layout.astro";
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-  <main class="wrapper stack gap-4">
+<BaseLayout
+  title="Page not found | Tredyffrin Easttown Historical Society"
+  description="404 Error — this page was not found"
+>
+  <main id="main" tabindex="-1" class="wrapper stack gap-4">
     <h1>Page Not Found</h1>
     <p>Not found</p>
+    <p>
+      <a href="/">Back to home</a>
+    </p>
   </main>
 </BaseLayout>

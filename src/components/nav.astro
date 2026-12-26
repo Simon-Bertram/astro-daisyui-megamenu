@@ -6,63 +6,126 @@ import NavSection from "./nav/nav-section.astro";
 
 const megamenuId = "tehs-megamenu";
 const mobileMenuId = "tehs-mobile-menu";
+const focusVisibleClass =
+  "[&_:is(a,button,summary):focus-visible]:outline-base-content [&_:is(a,button,summary):focus-visible]:outline-2 [&_:is(a,button,summary):focus-visible]:outline-offset-2 [&_:is(a,button,summary):focus-visible]:outline-solid";
 ---
 
-<div class="navbar bg-base-100 text-base-content shadow-sm [--link-color:var(--color-base-content)]">
-  <div class="navbar-start">
-    <a
-      href="/"
-      class="btn btn-ghost h-auto min-h-12 gap-2 px-2 text-left text-wrap"
-    >
-      <Icon
-        icon="terminal-window"
-        color="var(--accent-regular)"
-        size="1.6em"
-        gradient
-      />
-      <span class="leading-tight">
-        Tredyffrin Easttown
-        <br />
-        Historical Society
-      </span>
-    </a>
-  </div>
+<header>
+  <div
+    class:list={[
+      "navbar bg-base-100 text-base-content shadow-sm [--link-color:var(--color-base-content)]",
+      focusVisibleClass,
+    ]}
+  >
+    <div class="navbar-start">
+      <a
+        href="/"
+        class="btn btn-ghost h-auto min-h-12 gap-2 px-2 text-left text-wrap"
+      >
+        <Icon
+          icon="terminal-window"
+          color="var(--accent-regular)"
+          size="1.6em"
+          gradient
+        />
+        <span class="leading-tight">
+          Tredyffrin Easttown
+          <br />
+          Historical Society
+        </span>
+      </a>
+    </div>
 
-  <div class="navbar-center">
-    <div
-      class="megamenu megamenu-wide border-base-300 [&_.menu_a:focus-visible]:outline-base-content w-full border p-2 max-lg:hidden 2xl:[--fontsize:1rem] 2xl:[&_.menu_a]:text-base [&_.menu_a:focus-visible]:outline-2 [&_.menu_a:focus-visible]:outline-offset-2 [&_.menu_a:focus-visible]:outline-solid"
-      id={megamenuId}
-      popover
-    >
-      <span class="megamenu-active"></span>
+    <div class="navbar-center">
+      <nav aria-label="Site" class="max-lg:hidden">
+        <div
+          class:list={[
+            "megamenu megamenu-wide border-base-300 w-full border p-2 2xl:[--fontsize:1rem] 2xl:[&_.menu_a]:text-base",
+            focusVisibleClass,
+          ]}
+          id={megamenuId}
+          popover
+        >
+          <span class="megamenu-active"></span>
 
-      {navItems.map((item) =>
-        item.type === "link" ? (
-          <a
-            href={item.href}
-            aria-current={item.href === Astro.url.pathname ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        ) : (
-          <NavSection section={item} />
-        )
-      )}
+          {navItems.map((item) =>
+            item.type === "link" ? (
+              <a
+                href={item.href}
+                aria-current={
+                  item.href === Astro.url.pathname ? "page" : undefined
+                }
+              >
+                {item.label}
+              </a>
+            ) : (
+              <NavSection section={item} />
+            )
+          )}
+        </div>
+      </nav>
+    </div>
+
+    <div class="navbar-end gap-2">
+      <button
+        type="button"
+        class="btn btn-square btn-ghost min-h-12 min-w-12 lg:hidden"
+        popovertarget={mobileMenuId}
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls={mobileMenuId}
+        data-mobile-menu-toggle
+        style="anchor-name: --tehs-mobile-menu"
+      >
+        <Icon icon="list" size="1.5em" />
+      </button>
     </div>
   </div>
+</header>
 
-  <div class="navbar-end gap-2">
-    <button
-      type="button"
-      class="btn btn-square btn-ghost min-h-12 min-w-12 lg:hidden"
-      popovertarget={mobileMenuId}
-      aria-label="Menu"
-      aria-controls={mobileMenuId}
-      style="anchor-name: --tehs-mobile-menu"
-    >
-      <Icon icon="list" size="1.5em" />
-    </button>
-  </div>
-</div>
+<NavMobile id={mobileMenuId} focusVisibleClass={focusVisibleClass} />
 
-<NavMobile id={mobileMenuId} />
+<script>
+  (() => {
+    const disclosures = document.querySelectorAll<HTMLElement>(
+      "[data-nav-disclosure]"
+    );
+    const mobileToggle = document.querySelector<HTMLButtonElement>(
+      "[data-mobile-menu-toggle]"
+    );
+
+    const setExpanded = (id: string, expanded: boolean) => {
+      for (const control of document.querySelectorAll(
+        `[aria-controls="${CSS.escape(id)}"]`
+      )) {
+        control.setAttribute("aria-expanded", String(expanded));
+      }
+
+      if (mobileToggle?.getAttribute("aria-controls") === id) {
+        mobileToggle.setAttribute(
+          "aria-label",
+          expanded ? "Close menu" : "Menu"
+        );
+      }
+    };
+
+    for (const popover of disclosures) {
+      popover.addEventListener("toggle", (event) => {
+        if (!(event instanceof ToggleEvent)) {
+          return;
+        }
+
+        setExpanded(popover.id, event.newState === "open");
+      });
+    }
+
+    const desktopQuery = window.matchMedia("(min-width: 64rem)");
+    desktopQuery.addEventListener("change", () => {
+      for (const popover of disclosures) {
+        if (popover.matches(":popover-open")) {
+          popover.hidePopover();
+        }
+      }
+    });
+  })();
+</script>
