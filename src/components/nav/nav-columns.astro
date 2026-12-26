@@ -35,7 +35,7 @@ const groupLabelId = (href: string) => {
     "w-full",
     isLarge
       ? "max-lg:flex max-lg:flex-col max-lg:gap-4"
-      : "md:grid md:auto-cols-fr md:grid-flow-col md:grid-rows-[auto_1fr]",
+      : "md:grid md:auto-cols-[minmax(min-content,1fr)] md:grid-flow-col md:grid-rows-[auto_1fr]",
   ]}
 >
   <div class={columnClass}>
