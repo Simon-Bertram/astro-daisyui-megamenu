@@ -4,15 +4,20 @@ Guidance for AI agents working in this repository.
 
 ## Project overview
 
-A a daisyUI megamenu built with Astro 7, Tailwind CSS 4 (`@tailwindcss/vite`) and daisyUI 5.
+Reference implementation of a daisyUI megamenu for the Tredyffrin Easttown Historical Society site (`te-history`). This is a standalone Astro 7 demo with Tailwind CSS 4 (`@tailwindcss/vite`) and daisyUI 5.
+
+Keep this repo runnable as the source of truth. `te-history` imports behavior and markup from here. The import contract lives in [`IMPORT.md`](IMPORT.md). Agents working in this repo maintain the demo and that contract. Agents importing into `te-history` follow `IMPORT.md` and leave this repository’s git history unmerged.
 
 Key paths:
 
 - `src/components/nav.astro`: navbar and megamenu shell
-- `src/components/nav/`: `nav-list.astro`, `nav-section.astro`, `nav-columns.astro`
-- `src/data/navigation.ts`: navigation data
+- `src/components/nav/`: `nav-list.astro`, `nav-section.astro`, `nav-columns.astro`, `nav-mobile.astro`
+- `src/data/navigation.ts`: demo navigation data and IA shape
 - `src/styles/global.css`: Tailwind and daisyUI setup
-- `src/content.config.ts`: content collections
+- `IMPORT.md`: te-history import contract
+- `src/content.config.ts`: leftover portfolio content collections; not part of the megamenu
+
+Do not extract an npm package unless asked. Leave leftover portfolio files in place unless they block the docs or the demo.
 
 ## MCP servers
 
